@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventHub | Event Registration</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">✦</span> EventHub</a>
+  <nav><button class="nav-btn active" data-view="events">Explore Events</button><button class="nav-btn" data-view="my">My Registrations</button><button class="nav-btn hidden" id="organizerNav" data-view="organizer">Organizer</button></nav>
+  <div class="auth-area"><span id="userLabel"></span><button id="loginOpen" class="btn btn-outline">Login</button><button id="registerOpen" class="btn btn-primary">Sign up</button><button id="logoutBtn" class="btn btn-outline hidden">Logout</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">DISCOVER · CONNECT · EXPERIENCE</span><h1>Find your next<br><span>great experience.</span></h1><p>Discover events, meet inspiring people and make every moment count.</p><button class="btn btn-light" onclick="document.getElementById('eventsSection').scrollIntoView({behavior:'smooth'})">Explore events <span>→</span></button></div>
+    <div class="hero-art"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="ticket"><span>YOUR NEXT EXPERIENCE</span><strong>Make it<br>memorable.</strong><div class="ticket-line"></div><small>EVENTHUB · 2027</small></div><div class="floating-star">✦</div></div>
+  </section>
+  <section id="eventsSection" class="section">
+    <div class="section-heading"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2 id="sectionTitle">Upcoming events</h2></div><span id="eventCount" class="muted"></span></div>
+    <div id="eventsGrid" class="event-grid"><div class="loading">Loading events...</div></div>
+  </section>
+  <section id="mySection" class="section hidden"><div class="section-heading"><div><span class="eyebrow">YOUR PLANS</span><h2>My registrations</h2></div></div><div id="myList"></div></section>
+  <section id="organizerSection" class="section hidden"><div class="section-heading"><div><span class="eyebrow">EVENT MANAGEMENT</span><h2>Organizer dashboard</h2></div></div>
+    <form id="eventForm" class="event-form"><h3>Create a new event</h3><div class="form-grid"><label>Event title<input name="title" required></label><label>Date & time<input name="event_date" type="datetime-local" required></label><label>Location<input name="location" required></label><label>Capacity<input name="capacity" type="number" min="1" required></label><label class="full">Description<textarea name="description" rows="3" required></textarea></label></div><button class="btn btn-primary">Create event</button></form>
+    <div id="organizerEvents"></div>
+  </section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-icon">✦</span> EventHub</a><span>Discover. Register. Experience.</span><span>© 2027 EventHub</span></footer>
+
+<div id="authModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><span class="eyebrow">WELCOME TO EVENTHUB</span><h2 id="modalTitle">Login</h2><form id="authForm"><label id="nameField" class="hidden">Full name<input name="name"></label><label>Email address<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="6" required></label><button class="btn btn-primary full-width" id="authSubmit">Login</button></form><p id="authSwitch" class="switch-text">New here? <a href="#" id="switchMode">Create an account</a></p><p id="authMessage" class="message"></p></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
